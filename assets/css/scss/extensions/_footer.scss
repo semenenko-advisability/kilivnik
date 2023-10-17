@@ -8,13 +8,13 @@
         // background-position: center;
         // background-size: cover;
     }
-    // &__logo {
-    //     width: 111px;
-    //     aspect-ratio: 111 / 31;
-    //     @media (max-width: 800px) {
-    //         width: 95px;
-    //     }
-    // }
+    &__logo {
+        width: 145px;
+        aspect-ratio: 145 / 29;
+        @media (max-width: 800px) {
+            width: 110px;
+        }
+    }
 }
 
 /* < ---/ EXTENSIONS / FOOTER /--- > */

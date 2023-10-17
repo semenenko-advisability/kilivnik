@@ -35,22 +35,22 @@
 //     }
 // }
 .logo {
-    width: 220px;
-    aspect-ratio: 220 / 21;
+    width: 175px;
+    aspect-ratio: 175 / 35;
     @media (max-width: 800px) {
-        width: 170px;
+        width: 140px;
     }
 }
 .more,
 .back {
-    font-weight: $bold;
+    // font-weight: $bold;
 }
 .accent-text {
     color: $text-accent;
 }
 .section {
     &-title {
-        font-weight: $bold;
+        // font-weight: $bold;
     }
 }
 /* < ---/ EXTENSIONS / COMPONENTS /--- > */

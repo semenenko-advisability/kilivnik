@@ -91,7 +91,7 @@ app.use(express.static(__dirname))
 
 app.get('/', (req, res) => {
     let data = {blogData, newsData}
-    res.render('index', { title: 'ИП Кузнецов Дмитрий', blogData, newsData })
+    res.render('index', { title: 'Киливник Леонид', blogData, newsData })
 })
 
 app.get('/about', (req, res) => {
@@ -137,10 +137,10 @@ app.get('/news/page/:id', (req, res) => {
     res.render('news-pagination', { title: 'Новости', params, newsLimit, newsData })
 })
 
-const PORT = 3017
+const PORT = 3018
 // let user = undefined
-const site = 'dmk8778kmd.ru'
-const email = 'alfaleads87@mail.ru'
+const site = 'topruweb.ru'
+const email = 'lkip-mail@mail.ru'
 
 app.use(bodyParser.urlencoded({ extended: false }))
 app.post('/about', (req,res) => {
