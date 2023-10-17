@@ -1,0 +1,46 @@
+/* < --- EXTENSIONS / INTRO --- > */
+
+.intro-foto {
+    &__container {
+        padding-block: 20px 0;
+    }
+    &__title {
+        font-size: 50px;
+        // color: $text-accent;
+        line-height: $line-height-1;
+        @media (max-width: 1200px) {
+            font-size: 35px;
+        }
+        @media (max-width: 800px) {
+            font-size: 28px;
+        }
+        @media (max-width: 500px) {
+            font-size: 22px;
+        }
+    }
+    &__description {
+        font-weight: $bold;
+        line-height: $line-height-4;
+    }
+    &__button {
+        background-color: $accent-color;
+        &:hover,
+        &:focus {
+            background-color: $button-dark;
+            // color: $text-light;
+        }
+    }
+    &__image {
+        &-square {
+            width: 390px;
+            @media (max-width: 1000px) {
+                width: 300px;
+            }
+            @media (max-width: 700px) {
+                width: 220px;
+            }
+        }
+    }
+}
+
+/* < ---/ EXTENSIONS / INTRO /--- > */

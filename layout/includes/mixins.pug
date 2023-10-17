@@ -1,0 +1,199 @@
+//- - const newsData = require('/data/news/news.json')
+-
+    let heroTitle = ""
+    let heroDescription = ""
+    let heroButton = false
+
+    let introTitle = 'Marketing Trends &&nbsp;Tactics'
+    let introDescription = 'Я Дмитрий, и я рад приветствовать вас в моем блоге. Хотя мои корни связаны с совсем другой областью, моя карьера развивалась в мире оптимизации поисковых систем и цифрового маркетинга. И работаю я в этой сфере уже более 10 лет.'
+
+    let aboutTitle = ''
+    let aboutDescription = '<p>Привет! Я Дмитрий, и я рад приветствовать вас в моем блоге. Хотя мои корни связаны с совсем другой областью, моя карьера развивалась в мире оптимизации поисковых систем и цифрового маркетинга. И работаю я в этой сфере уже более 10 лет. За это время мои знания и опыт значительно расширились, и сейчас я горжусь возможностью поделиться ими с вами.</p><p>Цель этого блога - помочь вам понять сложный мир SEO, веб-маркетинга и диджитал рекламы. Здесь вы найдете не только мои идеи и советы, но и практические инсайты, которые помогут вам улучшить ваши навыки и достичь успеха в цифровой сфере. Благодаря этому ресурсу, вы сможете пройти через вызовы и дорожку к успеху в маркетинге.</p>'
+
+//- order = 'banner' || 'block'
+mixin hero(type = "banner")
+    - let className = "hero__" + type
+    section.hero 
+        .container-outer 
+            .hero__container(class=className)
+                - if (heroTitle)
+                    h1.hero__title !{heroTitle}
+                - if (heroDescription && type != "banner")
+                    p.hero__description !{heroDescription}
+                - if (heroButton && type != "banner")
+                    a.button.button_accent.hero__button(href="/about") Подробнее
+
+mixin intro-quote
+    - let className = "intro-quote__container-" + order
+    section.intro.intro-quote&attributes(attributes)
+        .container-outer.intro-quote__container(class = className)
+            .intro-quote__wrapper.intro-quote__wrapper-left
+                - if (introTitle)
+                    span.intro-quote__title !{introTitle}
+                a.button.intro-quote__button(href="/about") Подробнее
+            .intro-quote__wrapper.intro-quote__wrapper-right
+                - if (introDescription)
+                    p.intro-quote__description !{introDescription}
+
+mixin intro-foto(fotoType, file)
+    section.intro.intro-foto&attributes(attributes)
+        .container-outer.intro-foto__container 
+            .intro-foto__wrapper.intro-foto__wrapper-left
+                +foto(fotoType, file).intro-foto__image
+            .intro-foto__wrapper.intro-foto__wrapper-right
+                - if (introTitle)
+                    span.intro-foto__title !{introTitle}
+                - if (introDescription)
+                    p.intro-foto__description !{introDescription}
+                a.button.intro-foto__button(href="/about") Подробнее
+
+mixin intro
+    section.intro 
+        .container-outer
+            .container-inner.intro__container 
+                - if (introTitle)
+                    span.intro__title !{introTitle}
+                - if (introDescription)
+                    p.intro__description !{introDescription}
+                a.button.intro__button(href="/about") Подробнее
+
+//- order = 'direct' || 'reverse'
+//- banner = false || 'banner'
+//- hasSidebar = 'true' || 'false'
+mixin about(order = "direct", banner = false, hasSidebar = true)
+    - let className = "about__layout-" + order
+    - if (!hasSidebar) className +=  " about__layout-nosidebar"
+    section.about 
+        .container-outer 
+            h1.section-title.about__title #{title}
+            if banner == 'banner'
+                +foto('wide', 'about-wide.png').about__image
+            .about__layout(class=className)
+                if block
+                    block
+                else
+                    .about__content 
+                        +foto.about__image
+                        +subtitle 
+                        +text
+                    aside.about__sidebar(class={"about__sidebar-centered": order !== 'reverse'})
+                        +subtitle('big', 'Для связи<br> со мной')
+                        +form
+
+//- type = 'circle' || 'square' || 'rect' || 'wide' || 'vertical'
+//- file = 'about.png' || '<your-image>'
+mixin foto(type = "circle", file = "about.png")
+    -
+        let className;
+        if ( attributes.class ) {
+            className = attributes.class + "-" + type; 
+        } else {
+            className = ''
+        }
+
+    img(src="./assets/images/img/" + file alt="Фото-портрет" class=className)&attributes(attributes)
+
+//- size = 'small' || 'big'
+//- title = '<your-title>'
+mixin subtitle(size = 'small', title = aboutTitle)
+    - let className = "about__subtitle-" + size
+    h2.about__subtitle(class=className) !{title}
+
+mixin text 
+    .about__text-wrapper 
+        if block
+            block
+        else 
+            |!{aboutDescription}
+            
+mixin form
+    .form
+        form.contact-form.form__contact-form(method="POST" action="/about")
+            input.contact-form__name(name="name", type="text", placeholder="Ваше имя*", required)
+            input.contact-form__email(name="email", type="email", placeholder="E-mail*", required)
+            p.contact-form__textarea-wrapper
+                textarea.contact-form__textarea(name="message", placeholder="Ваше сообщение*", required)
+            label.contact-form__checkbox.check.text
+                input.check__input.visually-hidden(type="checkbox", required, checked)
+                span.check__box.
+                By signing and clicking Submit, you affirm you have read and agree
+                to the Privacy Policy and Terms of Use and want to receive news
+            button.contact-form__button.button.button_accent(type="submit") Отправить
+
+mixin recent-posts(full)
+    section.blog
+        .container-outer.blog__container
+            if (full=full)
+                .blog__wrapper
+                    h2.blog__title.section-title Блог
+                    a.more.blog__more(href="/blog") 
+                        span Читать все
+                        svg
+                            use(xlink:href="/assets/images/icons/sprite.svg#more-arrow")
+                    //- svg
+                    //-     use(xlink:href="/assets/images/icons/sprite.svg#more-arrow")
+                    //- svg
+                    //-     use(xlink:href="/assets/images/icons/sprite.svg#pagination-next")
+                    //- svg
+                    //-     use(xlink:href="/assets/images/icons/sprite.svg#pagination-prev")
+
+            .blog__swiper.swiper.blog-swiper
+                .swiper-wrapper
+                    //- - for (let i = 0; i < blogData.post.length; i++) {
+                    //-     .card.blog-item.swiper-slide
+                    //-         a.blog-item__link(href="/blog/" + (i+1))
+                    //-             img.blog-item__image(src="/images/img/blog-" + (i+1) + ".png", alt="blog image")
+                    //-             .blog-item__wrapper
+                    //-                 h3.blog-item__title #{blogData.post[i].title}
+                    //-                 p.blog-item__description. 
+                    //-                     #{blogData.post[i].subtitle}
+                    //- - }
+                    - for (let i = blogData.post.length; i > blogData.post.length - 3 && i > 0; i--) {
+                        .card.blog-item.swiper-slide
+                            a.blog-item__link(href="/blog/" + i)
+                                img.blog-item__image(src="/data/blog/img/" + blogData.post[i-1].image, alt="blog image")
+                                .blog-item__wrapper
+                                    h3.blog-item__title #{blogData.post[i-1].title}
+                                    p.blog-item__description. 
+                                        #{blogData.post[i-1].subtitle}
+                    - }
+                .swiper-pagination
+
+mixin recent-news(full)
+    section.blog
+        .container-outer.blog__container
+            if (full=full)
+                .blog__wrapper
+                    h2.blog__title.section-title Новости
+                    a.more.blog__more(href="/news")
+                        span Все новости
+                        svg
+                            use(xlink:href="/assets/images/icons/sprite.svg#more-arrow")
+            .blog__swiper.swiper.news-swiper
+                .swiper-wrapper
+                    - for (let i = newsData.news.length; i > newsData.news.length - 3 && i > 0; i--) {
+                        .card.blog-item.swiper-slide
+                            a.blog-item__link(href="/news/" + i)
+                                img.blog-item__image(src="/data/news/img/" + newsData.news[i-1].image, alt="blog image")
+                                .blog-item__wrapper
+                                    h3.blog-item__title #{newsData.news[i-1].title}
+                                    time.time.blog-item__time #{newsData.news[i-1].date.split(" ")[0]}
+                    - }
+                    //- .card.blog-item.swiper-slide
+                    //-     a.blog-item__link(href="/news/1")
+                    //-         img.blog-item__image(src="/assets/images/img/news-2.png", alt="blog image")
+                    //-         .blog-item__wrapper
+                    //-             h3.blog-item__title.
+                    //-                 Игровые автоматы вновь появились
+                    //-                 в торговых центрах и подземных
+                    //-                 переходах Татарстана
+                    //-             time.time.blog-item__time 02.05.2023
+                    //- .card.blog-item.swiper-slide
+                    //-     a.blog-item__link(href="/news/1")
+                    //-         img.blog-item__image(src="/assets/images/img/news-3.png", alt="blog image")
+                    //-         .blog-item__wrapper
+                    //-             h3.blog-item__title.
+                    //-                 В России объём рынка киберспортивных
+                    //-                 клубов достиг 20 миллиардов рублей
+                    //-             time.time.blog-item__time 17.04.2023
+                .swiper-pagination

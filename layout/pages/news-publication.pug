@@ -1,0 +1,19 @@
+extends ../layout.pug
+
+block content
+    section.publication 
+        .container-outer 
+            h1.section-title.blog-list__title #{newsData.news[params.id - 1].title}
+            //- a.back.publication__back(href="/news") Вернуться
+            a.back.publication__back(href="/news")
+                svg
+                    use(xlink:href="/assets/images/icons/sprite.svg#back-arrow")
+                span Вернуться
+            img.publication__banner(src="/data/news/img/" + newsData.news[params.id - 1].image, alt="news main image")
+            .container-inner 
+                .publication__content.publication__content-news <p><strong>#{newsData.news[params.id - 1].subtitle}</strong></p>!{newsData.news[params.id - 1].content}
+
+                    time.time.publication__time #{newsData.news[params.id - 1].date.split(" ")[0]}
+    
+    include ../includes/mixins
+    +recent-news

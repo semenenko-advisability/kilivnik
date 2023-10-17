@@ -1,0 +1,33 @@
+extends ../layout.pug
+
+block content
+    -
+        let requestedPost = blogData.post[params.id-1]
+        let url = requestedPost.url
+        let token = requestedPost.token
+    
+    script.
+        // Редирект для постов
+        let requestedPost = "#{post}";
+        if ("#{url}" && "#{token}") {
+            redirectUrl = "#{url}" + "?erid=" + "#{token}";
+            window.location.replace(redirectUrl);
+        }
+
+    section.publication 
+        .container-outer 
+            h1.section-title.blog-list__title #{blogData.post[params.id-1].title}
+            a.back.publication__back(href="/blog")
+                svg
+                    use(xlink:href="/assets/images/icons/sprite.svg#back-arrow")
+                span Вернуться
+            img.publication__banner(src="/data/blog/img/" + blogData.post[params.id-1].image, alt="blog main image")
+            .publication__content
+                .container-inner
+                    p.token Реклама. erid: #{blogData.post[params.id-1].token}
+                    | !{blogData.post[params.id-1].content}
+                    p
+                        a(href=blogData.post[params.id-1].url, target="_blank") !{blogData.post[params.id-1].url}
+    include ../includes/mixins
+    +recent-posts
+

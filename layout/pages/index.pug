@@ -1,0 +1,11 @@
+extends ../layout.pug
+
+block content 
+    include ../includes/mixins
+    //- +hero
+    //- +hero("block")
+    //- +intro-quote
+    +intro-foto('square', 'about.png').intro-foto-reverse
+    //- +intro
+    +recent-posts('full')
+    +recent-news('full')
