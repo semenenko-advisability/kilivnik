@@ -1,6 +1,7 @@
 /* < --- EXTENSIONS / INTRO --- > */
 
 .intro-foto {
+    position: relative;
     &__container {
         padding-block: 50px;
         // gap: 80px;
@@ -23,7 +24,7 @@
     }
     &__title {
         font-size: 50px;
-        // color: $text-accent;
+        color: #000;
         font-weight: $regular;
         line-height: $line-height-1;
         @media (max-width: 1200px) {
@@ -55,6 +56,7 @@
         }
     }
     &__button {
+        border: 1px solid $button-dark;
         // background-color: $accent-color;
         // &:hover,
         // &:focus {
@@ -74,6 +76,24 @@
             @media (max-width: 500px) {
                 width: 220px;
             }
+        }
+    }
+    &::before {
+        position: absolute;
+        content: "";
+        background-image: linear-gradient(180deg, $accent-color 56.25%, transparent 100%);
+        width: 100%;
+        height: min(1100px, 100vw);
+        top: 0;
+        z-index: -1;
+        @media (max-width: 800px) {
+            height: 700px;
+        }
+        @media (max-width: 700px) {
+            height: 900px;
+        }
+        @media (max-width: 500px) {
+            height: 700px;
         }
     }
 }
