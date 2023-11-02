@@ -1,3 +1,6 @@
+require('dotenv').config()
+const conf = require('./config')
+
 const fs = require('fs')
 const pug = require('pug')
 const express = require('express')
@@ -5,83 +8,12 @@ const express = require('express')
 const mailer = require('./nodemailer')
 const bodyParser = require('body-parser')
 
-
 const blogFile = fs.readFileSync('./data/blog/blog.json', 'utf8');
 const newsFile = fs.readFileSync('./data/news/news.json', 'utf8');
 const blogData = JSON.parse(blogFile);
 const newsData = JSON.parse(newsFile);
 
-const newsLimit = 9
-
-// https://stackoverflow.com/questions/960156/regex-in-javascript-to-remove-links
-
-// function getCurrentDate() {
-//     const today = new Date()
-//     const yyyy = today.getFullYear()
-//     let mm = today.getMonth() + 1; // Months start at 0!
-//     let dd = today.getDate();
-
-//     if (dd < 10) dd = '0' + dd;
-//     if (mm < 10) mm = '0' + mm;
-
-//     const formattedToday = yyyy + '-' + mm + '-' + dd;
-//     return formattedToday
-// }
-// let currentDate = getCurrentDate()
-
-// let request = require("request")
-
-// // console.log(currentDate)
-
-// let links = [
-//     // { url: baseUrl + "https://russian.rt.com/listing/tag.sportsmen/prepare/all-new/15/1"},
-// 	// { key: 'data__mainpage', url: "https://idownloads.ru/"},
-// 	// { key: 'data__mirror', url: "https://idownloads.ru/leon-zerkalo/" },
-// 	// { key: 'data__mobile', url: "https://idownloads.ru/leon-mobile/" },
-// 	// { key: 'data__bonus', url: "https://idownloads.ru/bonus-leon/" },
-// 	// { key: 'data__reviews', url: "https://idownloads.ru/leon-otzyvy/" }
-// ]
-// const baseUrl = "https://russian.rt.com"
-// request("https://russian.rt.com/listing/tag.sportsmen/prepare/all-new/15/1", function (error, response, body) {
-
-//     if (!error) {
-
-//         const dom = new jsdom.JSDOM(body);
-
-//         let content = dom.window.document.querySelector('.listing__rows')
-//         // let elements = content.querySelectorAll('.link.link_color')
-//         let elements = content.querySelectorAll('.card')
-
-//         for (let i = 0; i<elements.length; i++ ) {
-//             if (elements[i].querySelector('.link').getAttribute('href').includes('/article/')) {
-//             } else {
-                
-//             }
-//         }
-    
-//         // Создание или дополнение файла JSON данными новостей
-//         fs.readFile(`data.json`, (err, data) => {
-//             let res = {"news": []}
-//             if (!err && data) {
-//                 res = JSON.parse(data)
-//             }
-//             for ( let child of elements ){
-//                 res.news.push(child.getAttribute('href'))
-//                 // links.push({url: baseUrl + child.getAttribute('href')})
-//             }
-//             json = JSON.stringify(res)
-//             fs.writeFile(`data.json`, json, (err) => {
-
-//                 if (err) throw err;
-
-//             })
-//         })
-
-//     }  else {
-//         console.log("Произошла ошибка: " + error);
-//     }
-// })
-
+const newsLimit = conf.newsLimit;
 
 const app = express()
 
@@ -91,7 +23,7 @@ app.use(express.static(__dirname))
 
 app.get('/', (req, res) => {
     let data = {blogData, newsData}
-    res.render('index', { title: 'Киливник Леонид', blogData, newsData })
+    res.render('index', { title: conf.siteTitle, blogData, newsData })
 })
 
 app.get('/about', (req, res) => {
@@ -137,17 +69,16 @@ app.get('/news/page/:id', (req, res) => {
     res.render('news-pagination', { title: 'Новости', params, newsLimit, newsData })
 })
 
-const PORT = 3018
+const PORT = process.env.PORT || 3018
 // let user = undefined
-const site = 'topruweb.ru'
-const email = 'lkip-mail@mail.ru'
+const site = conf.siteName
 
 app.use(bodyParser.urlencoded({ extended: false }))
 app.post('/about', (req,res) => {
     if(!req.body.name || !req.body.email || !req.body.message) return res.sendStatus(400)   
     // console.log(req.body) 
     const mail = {        
-        to: `${email}`,
+        to: conf.adminEmail,
         subject: `Сообщение с формы обратной связи ${site}`,
         text: `Здравствуйте! Пользователь заполнил форму обратной связи на сайте ${site}
         

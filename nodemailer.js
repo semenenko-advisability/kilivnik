@@ -1,6 +1,7 @@
 const nodemailer = require('nodemailer')
+const conf = require('./config')
 
-const site = 'topruweb.ru'
+const site = conf.siteName
 
 const transporter = nodemailer.createTransport(
     // {
