@@ -8,8 +8,10 @@ const express = require('express')
 const mailer = require('./nodemailer')
 const bodyParser = require('body-parser')
 
-const blogFile = fs.readFileSync('./data/blog/blog.json', 'utf8');
-const newsFile = fs.readFileSync('./data/news/news.json', 'utf8');
+const mainFolder = process.env.MAIN_FOLDER || '';
+
+const blogFile = fs.readFileSync(`${mainFolder}data/blog/blog.json`, 'utf8');
+const newsFile = fs.readFileSync(`${mainFolder}data/news/news.json`, 'utf8');
 const blogData = JSON.parse(blogFile);
 const newsData = JSON.parse(newsFile);
 
