@@ -7,7 +7,7 @@ block content
             .grid-layout.blog-list__grid-layout
                 - for (let i = blogData.post.length; i > 0; i--) {
                     .card.blog-item
-                        a.blog-item__link(href="/blog/" + i)
+                        a.blog-item__link(href="/blog/" + blogData.post[i-1].slug)
                             img.blog-item__image(src="/data/blog/img/" + blogData.post[i-1].image, alt="blog image")
                             .blog-item__wrapper
                                 h3.blog-item__title #{blogData.post[i-1].title}

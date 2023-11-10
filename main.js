@@ -25,15 +25,15 @@ app.use(express.static(__dirname))
 
 app.get('/', (req, res) => {
     let data = {blogData, newsData}
-    res.render('index', { title: conf.siteTitle, blogData, newsData })
+    res.render('index', { title: conf.siteTitle, blogData, newsData, conf })
 })
 
 app.get('/about', (req, res) => {
-    res.render('about', { title: 'Обо мне' })
+    res.render('about', { title: 'Обо мне', conf })
 })
 
 app.get('/blog', (req, res) => {
-    res.render('blog', { title: 'Блог' , blogData })
+    res.render('blog', { title: 'Блог' , blogData, conf })
 })
 
 // app.get('/news', (req, res) => {
@@ -41,17 +41,29 @@ app.get('/blog', (req, res) => {
 // })
 
 app.get('/news', (req, res) => {
-    res.render('news', { title: 'Новости', newsLimit, newsData })
+    res.render('news', { title: 'Новости', newsLimit, newsData, conf })
 })
 
-app.get('/news/:id', (req, res) => {
-    let params = req.params
-    res.render('news-publication', { title: newsData.news[params.id - 1].title, params, newsData })
+// app.get('/news/:id', (req, res) => {
+//     let params = req.params
+//     res.render('news-publication', { title: newsData.news[params.id - 1].title, params, newsData, conf})
+// })
+
+app.get('/news/:slug', (req, res) => {
+    let post = newsData.news.find(x => x.slug == req.params.slug)
+    // res.json({params: result})
+    res.render('news-publication', { title: post.title, post, newsData, conf })
 })
 
-app.get('/blog/:id', (req, res) => {
-    let params = req.params
-    res.render('blog-publication', { title: blogData.post[params.id - 1].title, params, blogData })
+// app.get('/blog/:id', (req, res) => {
+//     let params = req.params
+//     res.render('blog-publication', { title: blogData.post[params.id - 1].title, params, blogData, conf })
+// })
+
+app.get('/blog/:slug', (req, res) => {
+    let post = blogData.post.find(x => x.slug == req.params.slug)
+    let referrer = req.headers.referer
+    res.render('blog-publication', { title: post.title, post, blogData, referrer, conf })
 })
 
 // Редирект для постов
@@ -68,7 +80,7 @@ app.get('/blog/:id', (req, res) => {
 
 app.get('/news/page/:id', (req, res) => {
     let params = req.params
-    res.render('news-pagination', { title: 'Новости', params, newsLimit, newsData })
+    res.render('news-pagination', { title: 'Новости', params, newsLimit, newsData, conf })
 })
 
 const PORT = process.env.PORT || 3018

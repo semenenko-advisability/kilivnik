@@ -8,7 +8,7 @@ block content
                 - let newsPagesCount = Math.ceil(newsData.news.length / newsLimit)
                 - for (let i = newsData.news.length; i > 0 && i > newsData.news.length - newsLimit; i--) {
                     .card.blog-item
-                        a.blog-item__link(href="/news/"+ i)
+                        a.blog-item__link(href="/news/"+ newsData.news[i-1].slug)
                             img.blog-item__image(src="/data/news/img/" + newsData.news[i-1].image, alt="blog image")
                             .blog-item__wrapper
                                 h3.blog-item__title.
