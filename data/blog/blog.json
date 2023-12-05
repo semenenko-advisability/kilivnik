@@ -1,7 +1,8 @@
 {
     "post": [
-                {
+        {
             "id": 2,
+            "isPublished": true,
             "slug": "pbp-site-review",
             "date": "14.11.2023",
             "image": "blog-4.png",

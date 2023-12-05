@@ -174,10 +174,6 @@ body {
   scroll-behavior: smooth;
 }
 
-main {
-  overflow-x: hidden;
-}
-
 a {
   color: #282828;
   -webkit-tap-highlight-color: transparent;

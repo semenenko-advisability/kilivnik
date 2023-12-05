@@ -11,7 +11,9 @@ header.header
             ul.menu__list
                 li.menu__item
                     a.menu__link(href='/about') Обо мне
-                li.menu__item
-                    a.menu__link(href='/blog') Блог
-                li.menu__item
-                    a.menu__link(href='/news') Новости
+                - if (blogData.length)
+                    li.menu__item
+                        a.menu__link(href='/blog') Блог
+                - if (newsData.news.length)
+                    li.menu__item
+                        a.menu__link(href='/news') Новости

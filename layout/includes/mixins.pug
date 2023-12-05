@@ -124,79 +124,81 @@ mixin form
             button.contact-form__button.button.button_accent(type="submit") Отправить
 
 mixin recent-posts(full)
-    section.blog
-        .container-outer.blog__container
-            if (full=full)
-                .blog__wrapper
-                    h2.blog__title.section-title Блог
-                    a.more.blog__more(href="/blog") 
-                        span Читать все
-                        svg
-                            use(xlink:href="/assets/images/icons/sprite.svg#more-arrow")
-                    //- svg
-                    //-     use(xlink:href="/assets/images/icons/sprite.svg#more-arrow")
-                    //- svg
-                    //-     use(xlink:href="/assets/images/icons/sprite.svg#pagination-next")
-                    //- svg
-                    //-     use(xlink:href="/assets/images/icons/sprite.svg#pagination-prev")
+    - if (blogData.length)
+        section.blog
+            .container-outer.blog__container
+                if (full=full)
+                    .blog__wrapper
+                        h2.blog__title.section-title Блог
+                        a.more.blog__more(href="/blog") 
+                            span Читать все
+                            svg
+                                use(xlink:href="/assets/images/icons/sprite.svg#more-arrow")
+                        //- svg
+                        //-     use(xlink:href="/assets/images/icons/sprite.svg#more-arrow")
+                        //- svg
+                        //-     use(xlink:href="/assets/images/icons/sprite.svg#pagination-next")
+                        //- svg
+                        //-     use(xlink:href="/assets/images/icons/sprite.svg#pagination-prev")
 
-            .blog__swiper.swiper.blog-swiper
-                .swiper-wrapper
-                    //- - for (let i = 0; i < blogData.post.length; i++) {
-                    //-     .card.blog-item.swiper-slide
-                    //-         a.blog-item__link(href="/blog/" + (i+1))
-                    //-             img.blog-item__image(src="/images/img/blog-" + (i+1) + ".png", alt="blog image")
-                    //-             .blog-item__wrapper
-                    //-                 h3.blog-item__title #{blogData.post[i].title}
-                    //-                 p.blog-item__description. 
-                    //-                     #{blogData.post[i].subtitle}
-                    //- - }
-                    - for (let i = blogData.post.length; i > blogData.post.length - 3 && i > 0; i--) {
-                        .card.blog-item.swiper-slide
-                            a.blog-item__link(href="/blog/" + blogData.post[i-1].slug)
-                                img.blog-item__image(src="/data/blog/img/" + blogData.post[i-1].image, alt="blog image")
-                                .blog-item__wrapper
-                                    h3.blog-item__title #{blogData.post[i-1].title}
-                                    p.blog-item__description. 
-                                        #{blogData.post[i-1].subtitle}
-                    - }
-                .swiper-pagination
+                .blog__swiper.swiper.blog-swiper
+                    .swiper-wrapper
+                        //- - for (let i = 0; i < blogData.length; i++) {
+                        //-     .card.blog-item.swiper-slide
+                        //-         a.blog-item__link(href="/blog/" + (i+1))
+                        //-             img.blog-item__image(src="/images/img/blog-" + (i+1) + ".png", alt="blog image")
+                        //-             .blog-item__wrapper
+                        //-                 h3.blog-item__title #{blogData[i].title}
+                        //-                 p.blog-item__description. 
+                        //-                     #{blogData[i].subtitle}
+                        //- - }
+                        - for (let i = blogData.length; i > blogData.length - 3 && i > 0; i--) {
+                            .card.blog-item.swiper-slide
+                                a.blog-item__link(href="/blog/" + blogData[i-1].slug)
+                                    img.blog-item__image(src="/data/blog/img/" + blogData[i-1].image, alt="blog image")
+                                    .blog-item__wrapper
+                                        h3.blog-item__title #{blogData[i-1].title}
+                                        p.blog-item__description. 
+                                            #{blogData[i-1].subtitle}
+                        - }
+                    .swiper-pagination
 
 mixin recent-news(full)
-    section.blog
-        .container-outer.blog__container
-            if (full=full)
-                .blog__wrapper
-                    h2.blog__title.section-title Новости
-                    a.more.blog__more(href="/news")
-                        span Все новости
-                        svg
-                            use(xlink:href="/assets/images/icons/sprite.svg#more-arrow")
-            .blog__swiper.swiper.news-swiper
-                .swiper-wrapper
-                    - for (let i = newsData.news.length; i > newsData.news.length - 3 && i > 0; i--) {
-                        .card.blog-item.swiper-slide
-                            a.blog-item__link(href="/news/" + newsData.news[i-1].slug)
-                                img.blog-item__image(src="/data/news/img/" + newsData.news[i-1].image, alt="blog image")
-                                .blog-item__wrapper
-                                    h3.blog-item__title #{newsData.news[i-1].title}
-                                    time.time.blog-item__time #{newsData.news[i-1].date.split(" ")[0]}
-                    - }
-                    //- .card.blog-item.swiper-slide
-                    //-     a.blog-item__link(href="/news/1")
-                    //-         img.blog-item__image(src="/assets/images/img/news-2.png", alt="blog image")
-                    //-         .blog-item__wrapper
-                    //-             h3.blog-item__title.
-                    //-                 Игровые автоматы вновь появились
-                    //-                 в торговых центрах и подземных
-                    //-                 переходах Татарстана
-                    //-             time.time.blog-item__time 02.05.2023
-                    //- .card.blog-item.swiper-slide
-                    //-     a.blog-item__link(href="/news/1")
-                    //-         img.blog-item__image(src="/assets/images/img/news-3.png", alt="blog image")
-                    //-         .blog-item__wrapper
-                    //-             h3.blog-item__title.
-                    //-                 В России объём рынка киберспортивных
-                    //-                 клубов достиг 20 миллиардов рублей
-                    //-             time.time.blog-item__time 17.04.2023
-                .swiper-pagination
+    - if (newsData.news.length)
+        section.blog
+            .container-outer.blog__container
+                if (full=full)
+                    .blog__wrapper
+                        h2.blog__title.section-title Новости
+                        a.more.blog__more(href="/news")
+                            span Все новости
+                            svg
+                                use(xlink:href="/assets/images/icons/sprite.svg#more-arrow")
+                .blog__swiper.swiper.news-swiper
+                    .swiper-wrapper
+                        - for (let i = newsData.news.length; i > newsData.news.length - 3 && i > 0; i--) {
+                            .card.blog-item.swiper-slide
+                                a.blog-item__link(href="/news/" + newsData.news[i-1].slug)
+                                    img.blog-item__image(src="/data/news/img/" + newsData.news[i-1].image, alt="blog image")
+                                    .blog-item__wrapper
+                                        h3.blog-item__title #{newsData.news[i-1].title}
+                                        time.time.blog-item__time #{newsData.news[i-1].date.split(" ")[0]}
+                        - }
+                        //- .card.blog-item.swiper-slide
+                        //-     a.blog-item__link(href="/news/1")
+                        //-         img.blog-item__image(src="/assets/images/img/news-2.png", alt="blog image")
+                        //-         .blog-item__wrapper
+                        //-             h3.blog-item__title.
+                        //-                 Игровые автоматы вновь появились
+                        //-                 в торговых центрах и подземных
+                        //-                 переходах Татарстана
+                        //-             time.time.blog-item__time 02.05.2023
+                        //- .card.blog-item.swiper-slide
+                        //-     a.blog-item__link(href="/news/1")
+                        //-         img.blog-item__image(src="/assets/images/img/news-3.png", alt="blog image")
+                        //-         .blog-item__wrapper
+                        //-             h3.blog-item__title.
+                        //-                 В России объём рынка киберспортивных
+                        //-                 клубов достиг 20 миллиардов рублей
+                        //-             time.time.blog-item__time 17.04.2023
+                    .swiper-pagination

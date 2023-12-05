@@ -8,11 +8,10 @@ const express = require('express')
 const mailer = require('./nodemailer')
 const bodyParser = require('body-parser')
 
-const mainFolder = process.env.MAIN_FOLDER || '';
 
-const blogFile = fs.readFileSync(`${mainFolder}data/blog/blog.json`, 'utf8');
-const newsFile = fs.readFileSync(`${mainFolder}data/news/news.json`, 'utf8');
-const blogData = JSON.parse(blogFile);
+const blogFile = fs.readFileSync('./data/blog/blog.json', 'utf8');
+const newsFile = fs.readFileSync('./data/news/news.json', 'utf8');
+const blogData = JSON.parse(blogFile).post.filter(obj => { return obj.isPublished === true });
 const newsData = JSON.parse(newsFile);
 
 const newsLimit = conf.newsLimit;
@@ -29,11 +28,11 @@ app.get('/', (req, res) => {
 })
 
 app.get('/about', (req, res) => {
-    res.render('about', { title: 'Обо мне', conf })
+    res.render('about', { title: 'Обо мне', blogData, newsData, conf })
 })
 
 app.get('/blog', (req, res) => {
-    res.render('blog', { title: 'Блог' , blogData, conf })
+    res.render('blog', { title: 'Блог', blogData, newsData, conf })
 })
 
 // app.get('/news', (req, res) => {
@@ -41,7 +40,7 @@ app.get('/blog', (req, res) => {
 // })
 
 app.get('/news', (req, res) => {
-    res.render('news', { title: 'Новости', newsLimit, newsData, conf })
+    res.render('news', { title: 'Новости', newsLimit, blogData, newsData, conf })
 })
 
 // app.get('/news/:id', (req, res) => {
@@ -52,7 +51,7 @@ app.get('/news', (req, res) => {
 app.get('/news/:slug', (req, res) => {
     let post = newsData.news.find(x => x.slug == req.params.slug)
     // res.json({params: result})
-    res.render('news-publication', { title: post.title, post, newsData, conf })
+    res.render('news-publication', { title: post.title, post, blogData, newsData, conf })
 })
 
 // app.get('/blog/:id', (req, res) => {
@@ -61,9 +60,9 @@ app.get('/news/:slug', (req, res) => {
 // })
 
 app.get('/blog/:slug', (req, res) => {
-    let post = blogData.post.find(x => x.slug == req.params.slug)
+    let post = blogData.find(x => x.slug == req.params.slug)
     let referrer = req.headers.referer
-    res.render('blog-publication', { title: post.title, post, blogData, referrer, conf })
+    res.render('blog-publication', { title: post.title, post, blogData, newsData, referrer, conf })
 })
 
 // Редирект для постов
@@ -80,8 +79,22 @@ app.get('/blog/:slug', (req, res) => {
 
 app.get('/news/page/:id', (req, res) => {
     let params = req.params
-    res.render('news-pagination', { title: 'Новости', params, newsLimit, newsData, conf })
+    res.render('news-pagination', { title: 'Новости', params, newsLimit, blogData, newsData, conf })
 })
+
+// Обработка ошибок на сайте
+app.use(function(err, req, res, next) {
+    if (err) {
+        console.log('Ошибка. Запрошена несуществующая страница:', req.protocol + '://' + req.get('host') + req.originalUrl);
+        res.redirect('/');
+        // console.log(err.stack)
+    }
+});
+
+app.use(function(req, res, next) {
+    res.status(404).redirect('/');
+    // console.log('Страница не найдена:', req.protocol + '://' + req.get('host') + req.originalUrl);
+});
 
 const PORT = process.env.PORT || 3018
 // let user = undefined
