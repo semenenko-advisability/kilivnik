@@ -1,14 +1,14 @@
 //- - const newsData = require('/data/news/news.json')
 -
-    let heroTitle = ""
-    let heroDescription = ""
-    let heroButton = false
+    let heroTitle = conf.heroTitle
+    let heroDescription = conf.heroDescription
+    let heroButton = conf.hasHeroButton
 
-    let introTitle = '<strong>Marketing</strong><br> Strategies Spotlight'
-    let introDescription = 'Привет! Я Леонид — финансист и специалист по рекламе и маркетингу. Представляю вам свой блог.'
+    let introTitle = conf.introTitle
+    let introDescription = conf.introDescription
 
-    let aboutTitle = 'Леонид Киливник, Маркетолог'
-    let aboutDescription = '<p>Привет! Я Леонид — дипломированный финансист и специалист по рекламе и маркетингу. Представляю вам свой блог. Здесь я буду делиться своими знаниями и опытом в этих областях. Получил образование в Высшей Школе Экономики, где отточил свои навыки в сфере финансов. Однако после окончания университета решил изменить свою карьеру и посвятить себя рекламе и маркетингу.</p><p>На протяжении уже 10 лет я успешно работаю в этой сфере, сотрудничая с различными компаниями и брендами. За это время накопил множество полезных знаний, которые теперь хочу передать другим. Именно поэтому я создал данный ресурс со своими мыслями, советами и идеями.</p><p>Моя цель - помочь людям разобраться в сложном мире финансов, рекламы и маркетинга. Надеюсь, что благодаря этому блогу, читатели смогут улучшить свои навыки и достичь успеха в своей карьере.</p>'
+    let aboutTitle = conf.aboutTitle
+    let aboutDescription = conf.aboutDescription
 
 //- order = 'banner' || 'block'
 mixin hero(type = "banner")
@@ -127,32 +127,18 @@ mixin recent-posts(full)
     - if (blogData.length)
         section.blog
             .container-outer.blog__container
-                if (full=full)
+                - if (full=full)
                     .blog__wrapper
                         h2.blog__title.section-title Блог
                         a.more.blog__more(href="/blog") 
                             span Читать все
                             svg
                                 use(xlink:href="/assets/images/icons/sprite.svg#more-arrow")
-                        //- svg
-                        //-     use(xlink:href="/assets/images/icons/sprite.svg#more-arrow")
-                        //- svg
-                        //-     use(xlink:href="/assets/images/icons/sprite.svg#pagination-next")
-                        //- svg
-                        //-     use(xlink:href="/assets/images/icons/sprite.svg#pagination-prev")
 
                 .blog__swiper.swiper.blog-swiper
                     .swiper-wrapper
-                        //- - for (let i = 0; i < blogData.length; i++) {
-                        //-     .card.blog-item.swiper-slide
-                        //-         a.blog-item__link(href="/blog/" + (i+1))
-                        //-             img.blog-item__image(src="/images/img/blog-" + (i+1) + ".png", alt="blog image")
-                        //-             .blog-item__wrapper
-                        //-                 h3.blog-item__title #{blogData[i].title}
-                        //-                 p.blog-item__description. 
-                        //-                     #{blogData[i].subtitle}
-                        //- - }
-                        - for (let i = blogData.length; i > blogData.length - 3 && i > 0; i--) {
+
+                        - for (let i = blogData.length; i > blogData.length - 3 && i > 0; i--)
                             .card.blog-item.swiper-slide
                                 a.blog-item__link(href="/blog/" + blogData[i-1].slug)
                                     img.blog-item__image(src="/data/blog/img/" + blogData[i-1].image, alt="blog image")
@@ -160,14 +146,14 @@ mixin recent-posts(full)
                                         h3.blog-item__title #{blogData[i-1].title}
                                         p.blog-item__description. 
                                             #{blogData[i-1].subtitle}
-                        - }
+
                     .swiper-pagination
 
 mixin recent-news(full)
     - if (newsData.news.length)
         section.blog
             .container-outer.blog__container
-                if (full=full)
+                - if (full=full)
                     .blog__wrapper
                         h2.blog__title.section-title Новости
                         a.more.blog__more(href="/news")
@@ -176,29 +162,13 @@ mixin recent-news(full)
                                 use(xlink:href="/assets/images/icons/sprite.svg#more-arrow")
                 .blog__swiper.swiper.news-swiper
                     .swiper-wrapper
-                        - for (let i = newsData.news.length; i > newsData.news.length - 3 && i > 0; i--) {
+
+                        - for (let i = newsData.news.length; i > newsData.news.length - 3 && i > 0; i--)
                             .card.blog-item.swiper-slide
                                 a.blog-item__link(href="/news/" + newsData.news[i-1].slug)
                                     img.blog-item__image(src="/data/news/img/" + newsData.news[i-1].image, alt="blog image")
                                     .blog-item__wrapper
                                         h3.blog-item__title #{newsData.news[i-1].title}
                                         time.time.blog-item__time #{newsData.news[i-1].date.split(" ")[0]}
-                        - }
-                        //- .card.blog-item.swiper-slide
-                        //-     a.blog-item__link(href="/news/1")
-                        //-         img.blog-item__image(src="/assets/images/img/news-2.png", alt="blog image")
-                        //-         .blog-item__wrapper
-                        //-             h3.blog-item__title.
-                        //-                 Игровые автоматы вновь появились
-                        //-                 в торговых центрах и подземных
-                        //-                 переходах Татарстана
-                        //-             time.time.blog-item__time 02.05.2023
-                        //- .card.blog-item.swiper-slide
-                        //-     a.blog-item__link(href="/news/1")
-                        //-         img.blog-item__image(src="/assets/images/img/news-3.png", alt="blog image")
-                        //-         .blog-item__wrapper
-                        //-             h3.blog-item__title.
-                        //-                 В России объём рынка киберспортивных
-                        //-                 клубов достиг 20 миллиардов рублей
-                        //-             time.time.blog-item__time 17.04.2023
+
                     .swiper-pagination
