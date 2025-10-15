@@ -8,7 +8,6 @@ const express = require('express')
 const mailer = require('./nodemailer')
 const bodyParser = require('body-parser')
 
-
 const blogFile = fs.readFileSync('./data/blog/blog.json', 'utf8');
 const newsFile = fs.readFileSync('./data/news/news.json', 'utf8');
 const blogData = JSON.parse(blogFile).post.filter(obj => { return obj.isPublished === true });
@@ -96,7 +95,7 @@ app.use(function(req, res, next) {
     // console.log('Страница не найдена:', req.protocol + '://' + req.get('host') + req.originalUrl);
 });
 
-const PORT = process.env.PORT || 3018
+const PORT = process.env.PORT || 3001
 // let user = undefined
 const site = conf.siteName
 
